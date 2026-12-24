@@ -1,0 +1,21 @@
+name: thoth
+title: Thoth
+type: server
+image: thoth-mcp:latest
+description: Thoth MCP Server
+
+secrets:
+  - name: thoth.token
+    env: THOTH_TOKEN
+
+env:
+  - name: THOTH_URL
+    value: "{{thoth.url}}"
+
+config:
+  - name: thoth
+    description: Thoth connection settings
+    type: object
+    properties:
+      url:
+        type: string
